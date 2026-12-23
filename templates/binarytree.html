@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Binary Tree{% endblock %}
+
+{% block content %}
+
+<div class="page-box binarytree-page">
+
+    <h1>Binary Tree</h1>
+
+    <div class="binarytree-input">
+
+        <form method="POST">
+            <h2>Insert Parent / Root</h2>
+
+            <input
+                type="number"
+                name="parent"
+                placeholder="Enter Parent Node"
+                required
+            >
+
+            <button type="submit" name="action" value="insert_parent">
+                Insert Parent
+            </button>
+        </form>
+
+        <form method="POST">
+            <h2>Insert Child Node</h2>
+
+            <input
+                type="number"
+                name="parent"
+                placeholder="Enter Parent Node"
+                required
+            >
+
+            <input
+                type="number"
+                name="child"
+                placeholder="Enter Child Node"
+                required
+            >
+
+            <select name="position" required>
+                <option value="">Select Position</option>
+                <option value="left">Left Child</option>
+                <option value="right">Right Child</option>
+            </select>
+
+            <button type="submit" name="action" value="insert_child">
+                Insert Child
+            </button>
+        </form>
+
+    </div>
+
+    <div class="binarytree-container">
+
+        {% macro draw_tree(node) %}
+            {% if node %}
+                <div class="tree-node">
+
+                    <div class="binarytree-item">
+                        {{ node.data }}
+                    </div>
+
+                    {% if node.left or node.right %}
+                        <div class="tree-children">
+
+                            <div class="tree-child">
+                                {% if node.left %}
+                                    {{ draw_tree(node.left) }}
+                                {% endif %}
+                            </div>
+
+                            <div class="tree-child">
+                                {% if node.right %}
+                                    {{ draw_tree(node.right) }}
+                                {% endif %}
+                            </div>
+
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endif %}
+        {% endmacro %}
+
+        {% if root %}
+            {{ draw_tree(root) }}
+        {% endif %}
+
+    </div>
+
+    <div class="binarytree-controls">
+
+        <form method="POST">
+            <button type="submit" name="action" value="inorder">
+                Inorder
+            </button>
+        </form>
+
+        <form method="POST">
+            <button type="submit" name="action" value="preorder">
+                Preorder
+            </button>
+        </form>
+
+        <form method="POST">
+            <button type="submit" name="action" value="postorder">
+                Postorder
+            </button>
+        </form>
+
+        <form method="POST">
+            <button type="submit" name="action" value="clear">
+                Clear Tree
+            </button>
+        </form>
+
+    </div>
+
+    {% if result is not none %}
+        <div class="binarytree-result">
+            <p>{{ result }}</p>
+        </div>
+    {% endif %}
+
+    <a href="/" class="back-button">Back to Home</a>
+
+</div>
+
+{% endblock %}

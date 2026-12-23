@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Linked List{% endblock %}
+
+{% block content %}
+
+<div class="page-box">
+
+    <h1>Linked List</h1>
+
+    <form method="POST">
+
+    <label for="data">Enter data:</label>
+
+    <input
+        type="text"
+        id="data"
+        name="data"
+        required
+    >
+
+    <button type="submit" name="action" value="add" class="calculate-button">Add</button>
+    <button type="submit" name="action" value="pop" class="calculate-button" formnovalidate>Pop</button>
+    <button type="submit" name="action" value="peek" class="calculate-button" formnovalidate>Peek</button>
+    <button type="submit" name="action" value="clear" class="calculate-button" formnovalidate>Clear</button>
+
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>Linked List</h2>
+
+        <div class="linkedlist-display">
+            {% for item in result %}
+                <span class="linkedlist-item">{{ item }}</span>
+                {% if not loop.last %}
+                    <span class="linkedlist-arrow">→</span>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if peek_result %}
+    <div class="result">
+        <h2>Peek</h2>
+        <p>Last node: {{ peek_result }}</p>
+    </div>
+    {% endif %}
+
+    <a class="back-button" href="/">Back to Home</a>
+
+</div>
+
+{% endblock %}

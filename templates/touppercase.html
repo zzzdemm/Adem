@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Convert String to Uppercase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="page-box">
+
+        <h1>Convert String to Uppercase</h1>
+
+        <form method="POST">
+
+            <label for="inputString">Enter a string:</label>
+
+            <input
+                type="text"
+                id="inputString"
+                name="inputString"
+                required
+            >
+
+            <button type="submit" class="convert-button">Convert</button>
+
+        </form>
+
+        {% if result %}
+            <div class="result">
+                <h2>Result</h2>
+                <p>{{ result }}</p>
+            </div>
+        {% endif %}
+
+        <a class="back-button" href="/">Back to Home</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+{% endblock %}

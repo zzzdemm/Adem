@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Queue{% endblock %}
+
+{% block content %}
+
+<div class="page-box queue-page">
+
+    <h1>Queue</h1>
+
+    <form method="POST" class="queue-input">
+        <input type="text" name="data">
+        <button type="submit" name="action" value="enqueue">Enqueue</button>
+    </form>
+
+    <div class="queue-container">
+
+        {% if result %}
+            {% for item in result %}
+                <div class="queue-item">
+                    {{ item }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+    </div>
+
+    <div class="queue-controls">
+
+        <form method="POST">
+            <button type="submit" name="action" value="dequeue">Dequeue</button>
+        </form>
+
+        <form method="POST">
+            <button type="submit" name="action" value="peek">Peek</button>
+        </form>
+
+        <form method="POST">
+            <button type="submit" name="action" value="clear">Clear Queue</button>
+        </form>
+
+    </div>
+
+    {% if peek_result is not none %}
+        <p class="queue-result">Front Element: {{ peek_result }}</p>
+    {% endif %}
+
+    <a href="/" class="back-button">Back to Home</a>
+
+</div>
+
+{% endblock %}

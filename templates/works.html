@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}My Works{% endblock %}
+
+{% block content %}
+
+<div class="page-box">
+
+    <h1>My Programming Works</h1>
+
+    <div class="work-buttons">
+
+        <a href="/works/touppercase">toUpperCase</a>
+
+        <a href="/works/area/circle">Area of a Circle</a>
+
+        <a href="/works/area/triangle">Area of a Triangle</a>
+
+        <a href="{{ url_for('sorting_page') }}" class="convert-button">Sorting</a>
+
+        <a href="/works/linkedlist">Linked List</a>
+
+        <a href="/works/stack">Stack</a>
+
+        <a href="/works/infix-postfix">Infix to Postfix</a>
+
+        <a href="works/queue">Queue</a>
+
+        <a href="/works/search">Search Algorithm</a>
+
+        <a href="/works/binarytree">Binarytree</a>
+
+    </div>
+
+    <a class="back-button" href="/">Back to Home</a>
+
+{% endblock %}

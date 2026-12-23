@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+<div class="page-box profile-page">
+
+    <h1>About Me</h1>
+    <img src="{{ url_for('static', filename='sean.jpg') }}" class="profile-photo">
+
+    <div class="profile-info">
+
+        <p><strong>Name:</strong> Sean</p>
+        <p class="pronouns">Pronouns: he/him</p>
+        <p><strong>Course:</strong> Bachelor of Science in Computer Engineering</p>
+        <p><strong>School:</strong> Polytechnic University of the Philippines</p>
+
+    </div>
+
+    <a class="back-button" href="/">Back to Home</a>
+
+</div>
+
+{% endblock %}}

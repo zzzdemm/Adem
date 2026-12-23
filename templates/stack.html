@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Stack{% endblock %}
+
+{% block content %}
+
+<div class="page-box">
+
+    <h1>Stack</h1>
+
+    <form method="POST">
+
+        <label for="data">Enter data:</label>
+
+        <input
+            type="text"
+            id="data"
+            name="data"
+        >
+
+        <button type="submit" name="action" value="push" class="calculate-button">Push</button>
+        <button type="submit" name="action" value="pop" class="calculate-button" formnovalidate>Pop</button>
+        <button type="submit" name="action" value="peek" class="calculate-button" formnovalidate>Peek</button>
+
+    </form>
+
+    {% if result %}
+        <div class="result">
+            <h2>Stack</h2>
+
+            <div class="stack-display">
+                <div class="stack-top">TOP</div>
+
+                {% for item in result %}
+                    <div class="stack-item">{{ item }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    {% if peek_result %}
+        <div class="result">
+            <h2>Peek</h2>
+            <p>Top: {{ peek_result }}</p>
+        </div>
+    {% endif %}
+
+    <a class="back-button" href="/">Back to Home</a>
+
+</div>
+
+{% endblock %}
+
+

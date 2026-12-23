@@ -1,0 +1,262 @@
+
+{% extends "base.html" %}
+
+{% block title %}Bubble Sort{% endblock %}
+
+{% block content %}
+
+<div class="page-box sorting-page">
+
+    <h1>Bubble Sort Visualizer</h1>
+
+    <form method="POST" class="sorting-input" id="sortingForm">
+
+        <input
+            type="number"
+            id="numberInput"
+            min="1"
+            step="1"
+            placeholder="Enter a number"
+        >
+
+        <button type="button" id="addNumberBtn" class="convert-button">
+            Add Number
+        </button>
+
+
+        <input
+            type="hidden"
+            name="numbers_input"
+            id="numbersInput"
+            value="{{ input_numbers }}"
+        >
+
+    </form>
+
+    <div id="numbersDisplay" class="sorting-numbers"></div>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <div class="sorting-chart" id="sorting-chart"></div>
+
+    <div class="sorting-controls">
+        <button type="button" id="previous-btn">Previous</button>
+        <button type="button" id="play-btn">Play</button>
+        <button type="button" id="next-btn">Next</button>
+        <button type="button" id="reset-btn">Reset</button>
+    </div>
+
+    <p class="sorting-status" id="sorting-status"></p>
+
+    <a href="/" class="back-button">Back to Home</a>
+
+</div>
+
+<script>
+const steps = {{ steps|tojson }};
+
+let currentStep = 0;
+let playing = false;
+let timer = null;
+let bars = [];
+
+const chart = document.getElementById("sorting-chart");
+const status = document.getElementById("sorting-status");
+const playButton = document.getElementById("play-btn");
+
+const numberInput = document.getElementById("numberInput");
+const numbersInput = document.getElementById("numbersInput");
+const addNumberBtn = document.getElementById("addNumberBtn");
+const numbersDisplay = document.getElementById("numbersDisplay");
+const sortingForm = document.getElementById("sortingForm");
+
+let numbersList = numbersInput.value
+    .split(",")
+    .filter(value => value.trim() !== "")
+    .map(value => Number(value.trim()));
+
+function displayNumbers() {
+    numbersDisplay.innerHTML = "";
+
+    numbersList.forEach(number => {
+        const item = document.createElement("div");
+
+        item.className = "sorting-number-item";
+        item.textContent = number;
+
+        numbersDisplay.appendChild(item);
+    });
+
+    numbersInput.value = numbersList.join(",");
+}
+
+addNumberBtn.addEventListener("click", function () {
+    const value = numberInput.value;
+
+    if (value === "") {
+        alert("Please enter a number first.");
+        return;
+    }
+
+    const number = Number(value);
+
+    if (!Number.isInteger(number) || number <= 0) {
+        alert("Please enter a positive whole number.");
+        return;
+    }
+
+    if (numbersList.length >= 12) {
+        alert("You can only add up to 12 numbers.");
+        return;
+    }
+
+    numbersList.push(number);
+
+    numbersInput.value = numbersList.join(",");
+
+    sortingForm.submit();
+});
+
+displayNumbers();
+
+function createBars() {
+    chart.innerHTML = "";
+    bars = [];
+
+    if (!steps.length) {
+        status.textContent = "Add numbers to display the bars.";
+        playButton.textContent = "Play";
+        return;
+    }
+
+    const initial = steps[0].array;
+    const maxValue = Math.max(...initial);
+
+    initial.forEach(number => {
+        const bar = document.createElement("div");
+
+        bar.className = "sorting-bar";
+        bar.textContent = number;
+        bar.style.height = (number / maxValue * 180) + "px";
+
+        bars.push(bar);
+        chart.appendChild(bar);
+    });
+
+    currentStep = 0;
+    updateStatus();
+}
+
+function updateStatus() {
+    if (!steps.length) return;
+
+    status.textContent = `Step: ${currentStep} / ${steps.length - 1}`;
+
+    bars.forEach(bar => {
+        bar.classList.remove("active-bar");
+    });
+
+    const compare = steps[currentStep].compare || [];
+
+    compare.forEach(index => {
+        if (bars[index]) {
+            bars[index].classList.add("active-bar");
+        }
+    });
+}
+
+function swapBars(a, b) {
+    if (!bars[a] || !bars[b]) return;
+
+    const barA = bars[a];
+    const barB = bars[b];
+
+    chart.insertBefore(barB, barA);
+
+    bars[a] = barB;
+    bars[b] = barA;
+}
+
+function nextStep() {
+    if (!steps.length || currentStep >= steps.length - 1) {
+        stopPlay();
+        return;
+    }
+
+    currentStep++;
+
+    const step = steps[currentStep];
+
+    if (step.swapped && step.compare.length === 2) {
+        swapBars(step.compare[0], step.compare[1]);
+    }
+
+    updateStatus();
+
+    if (playing) {
+        timer = setTimeout(nextStep, 700);
+    }
+}
+
+function previousStep() {
+    stopPlay();
+
+    if (!steps.length || currentStep <= 0) return;
+
+    const step = steps[currentStep];
+
+    if (step.swapped && step.compare.length === 2) {
+        swapBars(step.compare[0], step.compare[1]);
+    }
+
+    currentStep--;
+    updateStatus();
+}
+
+function startPlay() {
+    if (playing) {
+        stopPlay();
+        return;
+    }
+
+    if (!steps.length) return;
+
+    if (currentStep >= steps.length - 1) {
+        resetSort();
+    }
+
+    playing = true;
+    playButton.textContent = "Pause";
+
+    nextStep();
+}
+
+function stopPlay() {
+    playing = false;
+    playButton.textContent = "Play";
+
+    clearTimeout(timer);
+}
+
+function resetSort() {
+    stopPlay();
+    createBars();
+}
+
+document.getElementById("previous-btn").addEventListener("click", previousStep);
+
+document.getElementById("play-btn").addEventListener("click", startPlay);
+
+document.getElementById("next-btn").addEventListener("click", function () {
+    stopPlay();
+    nextStep();
+});
+
+document.getElementById("reset-btn").addEventListener("click", resetSort);
+
+createBars();
+</script>
+
+{% endblock %}

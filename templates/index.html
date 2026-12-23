@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Home Page{% endblock %}
+
+{% block content %}
+
+<div class="home-intro">
+    <div class="home-intro">
+    <h1>WELCOME TO MY PORTFOLIO</h1>
+</div>
+
+<div class="works-section">
+
+    <h2>MY PROGRAMMING WORKS</h2>
+
+    <div class="works-grid">
+
+        <a href="/works/touppercase" class="work-card">
+            <h3>toUpperCase</h3>
+            <p>Convert text into uppercase letters.</p>
+            <span>OPEN ACTIVITY →</span>
+        </a>
+
+        <a href="/works/area/circle" class="work-card">
+            <h3>Area of a Circle</h3>
+            <p>Calculate the area of a circle.</p>
+            <span>OPEN ACTIVITY →</span>
+        </a>
+
+        <a href="/works/area/triangle" class="work-card">
+            <h3>Area of a Triangle</h3>
+            <p>Calculate the area of a triangle.</p>
+            <span>OPEN ACTIVITY →</span>
+        </a>
+
+        <a href="{{ url_for('sorting_page') }}" class="work-card">
+            <h3>Sorting</h3>
+            <p>Explore the bubble sort algorithm.</p>
+            <span>OPEN ACTIVITY →</span>
+        </a>
+
+        <a href="/works/linkedlist" class="work-card">
+            <h3>Linked List</h3>
+            <p>Explore linked list operations.</p>
+            <span>OPEN ACTIVITY →</span>
+        </a>
+
+        <a href="/works/stack" class="work-card">
+            <h3>Stack</h3>
+            <p>Explore basic stack operations.</p>
+            <span>OPEN ACTIVITY →</span>
+        </a>
+
+        <a href="/works/infix-postfix" class="work-card">
+            <h3>Infix to Postfix</h3>
+            <p>Convert infix expressions into postfix notation.</p>
+            <span>OPEN ACTIVITY →</span>
+        </a>
+
+       <a href="/works/queue" class="work-card">
+            <h3>Queue</h3>
+            <p>Explore Queue operations.</p>
+            <span>OPEN ACTIVITY →</span>
+       </a>
+
+       <a href="/works/search" class="work-card">
+            <h3>Search Algorithm</h3>
+            <p>Explore Linear and Binary Search.</p>
+            <span>OPEN ACTIVITY →</span>
+
+       </a>
+
+       <a href="/works/binarytree" class="work-card">
+             <h3>Binary Search Tree</h3>
+             <p>Explore Binary Tree insertion and traversal.</p>
+             <span>OPEN ACTIVITY →</span>
+       </a>
+
+    </div>
+</div>
+
+{% endblock %}

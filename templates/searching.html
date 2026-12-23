@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Search Algorithm{% endblock %}
+
+{% block content %}
+
+<div class="page-box search-page">
+
+    <h1>Search Algorithm</h1>
+
+    <form method="POST" class="search-input" id="searchForm">
+
+        <input
+            type="number"
+            id="numberInput"
+            placeholder="Enter a number"
+        >
+
+        <button type="button" id="addNumberBtn">
+            Add Number
+        </button>
+
+        <input
+            type="hidden"
+            name="numbers_input"
+            id="numbersInput"
+            value="{{ request.form.get('numbers_input', '') }}"
+            required
+        >
+
+        <input
+            type="number"
+            name="target"
+            placeholder="Enter target number"
+            value="{{ request.form.get('target', '') }}"
+            required
+        >
+
+        <button type="submit" name="action" value="linear">
+            Linear Search
+        </button>
+
+        <button type="submit" name="action" value="binary">
+            Binary Search
+        </button>
+
+    </form>
+
+    <div class="search-container" id="numbersDisplay">
+
+        {% if numbers %}
+            {% for number in numbers %}
+
+                <div class="search-item {% if result is iterable and result is not string and loop.index0 in result %}found-item{% endif %}">
+                    {{ number }}
+                </div>
+
+            {% endfor %}
+        {% endif %}
+
+    </div>
+
+    {% if result is not none %}
+
+        <div class="search-result">
+
+            {% if result == "Invalid input" %}
+
+                <p>Invalid input. Please enter valid numbers.</p>
+
+            {% elif result == "Target not found" %}
+
+                <p>Target not found.</p>
+
+            {% elif result is iterable and result is not string %}
+
+                {% if result|length > 0 %}
+                    <p>Target found at indexes: {{ result | join(', ') }}</p>
+                    <p>Total matching numbers: {{ result | length }}</p>
+                {% else %}
+                    <p>Target not found.</p>
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+    <a href="/" class="back-button">Back to Home</a>
+
+</div>
+
+<script>
+    const numberInput = document.getElementById("numberInput");
+    const numbersInput = document.getElementById("numbersInput");
+    const addNumberBtn = document.getElementById("addNumberBtn");
+    const numbersDisplay = document.getElementById("numbersDisplay");
+    const targetInput = document.querySelector('input[name="target"]');
+
+    let numbersList = numbersInput.value
+        .split(",")
+        .filter(value => value.trim() !== "")
+        .map(value => Number(value.trim()));
+
+    function displayNumbers() {
+        numbersDisplay.innerHTML = "";
+
+        numbersList.forEach(number => {
+            const item = document.createElement("div");
+
+            item.className = "search-item";
+
+            if (
+                targetInput.value !== "" &&
+                number === Number(targetInput.value)
+            ) {
+                item.classList.add("found-item");
+            }
+
+            item.textContent = number;
+
+            numbersDisplay.appendChild(item);
+        });
+
+        numbersInput.value = numbersList.join(",");
+    }
+
+    addNumberBtn.addEventListener("click", function () {
+        if (numberInput.value === "") {
+            alert("Please enter a number first.");
+            return;
+        }
+
+        numbersList.push(Number(numberInput.value));
+
+        numberInput.value = "";
+
+        displayNumbers();
+    });
+
+    displayNumbers();
+</script>
+
+{% endblock %}

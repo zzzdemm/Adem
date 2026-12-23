@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Infix to Postfix{% endblock %}
+
+{% block content %}
+
+<div class="page-box">
+
+    <h1>Infix to Postfix</h1>
+
+    <form method="POST">
+
+        <label for="expression">Enter expression:</label>
+
+        <input
+            type="text"
+            id="expression"
+            name="expression"
+            placeholder="Example: A+B*C"
+            required
+        >
+
+        <button type="submit" class="calculate-button">Convert</button>
+
+    </form>
+
+    {% if result %}
+        <div class="result">
+            <h2>Postfix</h2>
+            <p>{{ result }}</p>
+        </div>
+    {% endif %}
+
+    <a class="back-button" href="/">Back to Home</a>
+
+</div>
+
+{% endblock %}
